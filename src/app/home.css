@@ -1,0 +1,601 @@
+/* Reference-inspired HVAC landing page; Airwell identity and original content. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero .hero-kicker {
+    animation: airwell-accent-glow 4s ease-in-out infinite;
+  }
+  .systems span svg {
+    animation: airwell-icon-float 4.5s ease-in-out infinite;
+  }
+  .systems span:nth-child(3) svg { animation-delay: -.8s; }
+  .systems span:nth-child(4) svg { animation-delay: -1.6s; }
+  .systems span:nth-child(5) svg { animation-delay: -2.4s; }
+  .hvac-enquiry-note > svg {
+    animation: airwell-icon-float 5s ease-in-out infinite;
+  }
+  .steps .step-icon {
+    animation: airwell-step-glow 4s ease-in-out infinite;
+  }
+  .steps > div:nth-child(2) .step-icon { animation-delay: -1s; }
+  .steps > div:nth-child(3) .step-icon { animation-delay: -2s; }
+  .steps > div:nth-child(4) .step-icon { animation-delay: -3s; }
+  .cta-wrap .final-cta .btn-primary {
+    animation: airwell-cta-glow 3.5s ease-in-out infinite;
+  }
+  .cta-wrap .final-cta .btn-primary:is(:hover, :focus-visible) {
+    animation-play-state: paused;
+  }
+}
+@keyframes airwell-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes airwell-accent-glow {
+  0%, 100% { border-color: var(--cyan); }
+  50% { border-color: #b6eeff; }
+}
+@keyframes airwell-step-glow {
+  0%, 100% { box-shadow: 0 0 0 0 #36c9f400; }
+  50% { box-shadow: 0 0 0 6px #36c9f41c; }
+}
+@keyframes airwell-cta-glow {
+  0%, 100% { box-shadow: 0 0 0 0 #36c9f400; }
+  50% { box-shadow: 0 0 0 6px #36c9f42b; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hvac-category-card {
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .hvac-category-card:hover {
+    transform: translateY(-7px);
+    border-color: #a8d8eb;
+    box-shadow: 0 18px 36px #06365a1a;
+  }
+  .hvac-category-image > span,
+  .hvac-spaces-grid > a svg,
+  .steps .step-icon {
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .hvac-category-card:hover .hvac-category-image > span,
+  .hvac-spaces-grid > a:hover svg,
+  .steps > div:hover .step-icon {
+    transform: translateY(-4px);
+  }
+  .parts-marquee .product-card .photo img {
+    transition: transform .45s ease;
+  }
+  .parts-marquee .product-card:hover .photo img {
+    transform: scale(1.07);
+  }
+  .home-hero .btn svg,
+  .final-cta .btn svg {
+    transition: transform .25s ease;
+  }
+  .home-hero .btn:hover svg:last-child,
+  .final-cta .btn:hover svg:last-child {
+    transform: translateX(4px);
+  }
+}
+.hvac-enquiry :is(input, select, textarea) {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.hvac-enquiry :is(input, select, textarea):focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px #006db71c;
+}
+.parts-marquee {
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+.parts-marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.parts-marquee::-webkit-scrollbar {
+  display: none;
+}
+.parts-marquee-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: parts-marquee-scroll 36s linear infinite;
+}
+.parts-marquee-group {
+  display: flex;
+  flex: 1 0 50%;
+  gap: 15px;
+  padding-right: 15px;
+}
+.parts-marquee-group .product-card {
+  flex: 0 0 clamp(190px, 22vw, 290px);
+}
+.parts-marquee:hover .parts-marquee-track,
+.parts-marquee:focus-within .parts-marquee-track,
+.parts-marquee.is-dragging .parts-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes parts-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parts-marquee-track {
+    min-width: 100%;
+    animation: none;
+  }
+  .parts-marquee-copy {
+    display: none;
+  }
+}
+.home-hero {
+  min-height: 560px;
+}
+.home-hero .hero-copy {
+  max-width: 680px;
+}
+.home-hero h1 {
+  font-size: clamp(42px,4.6vw,66px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.home-hero .hero-copy>p {
+  max-width: 565px;
+  font-size: 18px;
+  margin-block: 22px 30px;
+}
+.home-hero .hero-kicker {
+  display: inline-block;
+  border-left: 3px solid var(--cyan);
+  padding-left: 12px;
+}
+.hvac-introduction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px,5vw,65px);
+  align-items: center;
+  padding-block: var(--section-space);
+}
+.hvac-introduction h2 {
+  max-width: 520px;
+}
+.hvac-introduction p+p {
+  margin-top: 14px;
+}
+.hvac-introduction .text-link {
+  margin-top: 20px;
+}
+.hvac-services {
+  background: var(--pale);
+  border-block: 1px solid var(--line);
+}
+.hvac-services .section-heading h2 {
+  max-width: 650px;
+}
+.hvac-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 26px;
+}
+.hvac-category-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 25px #102a4008;
+}
+.hvac-category-image {
+  display: block;
+  position: relative;
+}
+.hvac-category-image .photo {
+  aspect-ratio: 1.65;
+}
+.hvac-category-image img {
+  transition: transform .5s;
+}
+.hvac-category-image:hover img {
+  transform: scale(1.04);
+}
+.hvac-category-image>span {
+  position: absolute;
+  bottom: -20px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 4px solid white;
+  border-radius: 9px;
+  background: var(--teal);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+}
+.hvac-category-body {
+  padding: 30px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.hvac-category-body>.text-link {
+  margin-top: auto;
+}
+/* Keep a small real catalog intentional, rather than leaving empty grid columns. */
+.hvac-category-grid[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.hvac-category-grid[data-count="1"] .hvac-category-card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+}
+.hvac-category-grid[data-count="1"] .hvac-category-image .photo {
+  height: 100%;
+  min-height: 290px;
+}
+.hvac-category-grid[data-count="1"] .hvac-category-image>span {
+  bottom: 20px;
+}
+.home-products[data-count="1"] {
+  grid-template-columns: minmax(0,800px);
+  justify-content: center;
+}
+.home-products[data-count="1"] .product-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+}
+.home-products[data-count="1"] .product-card .photo {
+  height: 100%;
+  min-height: 260px;
+}
+.home-products[data-count="1"] .product-body {
+  padding: 28px;
+  justify-content: center;
+}
+.home-products[data-count="1"] .product-body h3 {
+  font-size: 24px;
+}
+.home-products[data-count="1"] .price {
+  font-size: 22px;
+}
+.hvac-category-body h3 {
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+.hvac-category-body>p {
+  font-size: 14px;
+  min-height: 46px;
+}
+.hvac-category-body ul {
+  list-style: none;
+  padding: 18px 0;
+  margin: 18px 0;
+  border-block: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.hvac-category-body li a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.hvac-category-body li svg {
+  color: var(--teal);
+}
+.hvac-category-body a:hover {
+  color: var(--teal-dark);
+}
+.hvac-enquiry {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0;
+  align-items: stretch;
+  padding-block: var(--section-space);
+}
+.hvac-contact-panel {
+  background: var(--navy);
+  color: white;
+  padding: 42px;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.hvac-contact-panel .eyebrow,.hvac-contact-panel .text-link {
+  color: var(--cyan);
+}
+.hvac-contact-panel h2 {
+  margin-bottom: 18px;
+}
+.hvac-contact-panel>p {
+  color: #d0e1e8;
+}
+.hvac-contact-details {
+  display: grid;
+  gap: 22px;
+  margin-block: 30px;
+}
+.hvac-contact-details>a,.hvac-contact-details>div {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.hvac-contact-details svg {
+  color: var(--cyan);
+}
+.hvac-contact-details small,.hvac-contact-details strong {
+  display: block;
+}
+.hvac-contact-details small {
+  color: #a7c0d1;
+  margin-bottom: 3px;
+}
+.hvac-contact-details strong {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hvac-enquiry .booking-card {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 36px;
+  box-shadow: none;
+}
+.hvac-enquiry .compact .booking-heading h2 {
+  font-size: 25px;
+}
+.hvac-enquiry .compact .form-stack {
+  gap: 16px;
+}
+.hvac-enquiry .compact .form-stack input,.hvac-enquiry .compact .form-stack select {
+  min-height: 46px;
+  font-size: 14px;
+}
+.hvac-enquiry-note {
+  display: flex;
+  gap: 13px;
+  padding-block: 22px;
+  border-block: 1px solid #ffffff26;
+  margin-bottom: 24px;
+}
+.hvac-enquiry-note svg {
+  color: var(--cyan);
+}
+.hvac-enquiry-note p {
+  font-size: 13px;
+  color: #d0e1e8;
+}
+.hvac-trust {
+  background: #f8fbfc;
+  border-top: 1px solid var(--line);
+}
+.hvac-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(28px,4vw,56px);
+  align-items: center;
+}
+.hvac-trust-photo {
+  position: relative;
+  padding-bottom: 25px;
+}
+.hvac-trust-photo>.photo {
+  min-height: 405px;
+  border-radius: var(--radius);
+}
+.hvac-trust-photo>div:last-child {
+  position: absolute;
+  bottom: 0;
+  right: -15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 22px;
+  color: white;
+  background: var(--teal-dark);
+  border: 5px solid #f8fbfc;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+.hvac-trust-photo strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.hvac-trust-grid h2 {
+  margin-bottom: 18px;
+}
+.hvac-checklist {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+  margin-block: 24px;
+}
+.hvac-checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+.hvac-checklist svg {
+  color: var(--teal);
+}
+.hvac-value-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 25px;
+  margin-top: 50px;
+}
+.hvac-value-grid article {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+}
+.hvac-value-grid svg {
+  color: var(--teal);
+  margin-bottom: 18px;
+}
+.hvac-value-grid h3 {
+  margin-bottom: 12px;
+}
+.hvac-value-grid p {
+  font-size: 14px;
+}
+.hvac-coverage {
+  background: var(--navy);
+  color: white;
+}
+.hvac-coverage .eyebrow {
+  color: var(--cyan);
+}
+.hvac-coverage-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.hvac-coverage-heading p {
+  color: #c7dce6;
+  margin-bottom: 22px;
+}
+.hvac-spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+.hvac-spaces-grid>a {
+  padding: 28px;
+  border: 1px solid #ffffff29;
+  background: #ffffff07;
+  border-radius: var(--radius);
+  transition: border-color .2s,background .2s;
+}
+.hvac-spaces-grid>a:hover {
+  background: #ffffff10;
+  border-color: var(--cyan);
+}
+.hvac-spaces-grid>a>svg {
+  color: var(--cyan);
+  margin-bottom: 24px;
+}
+.hvac-spaces-grid h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.hvac-spaces-grid p {
+  color: #c7dce6;
+  font-size: 14px;
+  min-height: 45px;
+}
+.hvac-spaces-grid span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 22px;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hvac-coverage-locations {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid #ffffff26;
+  padding-top: 25px;
+  margin-top: 30px;
+}
+.hvac-coverage-locations svg {
+  color: var(--cyan);
+}
+.hvac-coverage-locations p {
+  color: #c7dce6;
+  font-size: 13px;
+}
+@media(max-width:960px) {
+  .hvac-introduction,.hvac-trust-grid {
+    gap: 30px;
+  }
+  .hvac-category-grid,.hvac-spaces-grid,.hvac-value-grid {
+    gap: 15px;
+  }
+  .hvac-category-body,.hvac-value-grid article,.hvac-spaces-grid>a {
+    padding: 22px;
+  }
+  .hvac-contact-panel,.hvac-enquiry .booking-card {
+    padding: 26px;
+  }
+  .hvac-trust-photo>div:last-child {
+    right: 0;
+  }
+}
+@media(max-width:760px) {
+  .hvac-category-grid[data-count="1"] .hvac-category-card {
+    grid-template-columns: 1fr;
+  }
+  .hvac-category-grid[data-count="1"] .hvac-category-image .photo {
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+  .hvac-category-grid[data-count="1"] .hvac-category-image>span {
+    bottom: -20px;
+  }
+  .hvac-introduction,.hvac-enquiry,.hvac-trust-grid,.hvac-coverage-heading {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .hvac-category-grid,.hvac-value-grid,.hvac-spaces-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .hvac-introduction,.hvac-enquiry {
+    padding-block: 40px;
+  }
+  .hvac-enquiry {
+    gap: 0;
+  }
+  .hvac-contact-panel {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .hvac-enquiry .booking-card {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .hvac-trust-photo>.photo {
+    min-height: 280px;
+  }
+  .hvac-value-grid {
+    margin-top: 30px;
+  }
+  .hvac-category-body>p,.hvac-spaces-grid p {
+    min-height: 0;
+  }
+}
+@media(max-width:680px) {
+  .home-products[data-count="1"] .product-card {
+    grid-template-columns: 1fr;
+  }
+  .home-products[data-count="1"] .product-card .photo {
+    min-height: 0;
+    aspect-ratio: 1.6;
+  }
+  .home-products[data-count="1"] .product-body {
+    padding: 22px;
+  }
+  .home-products[data-count="1"] .product-body h3 {
+    font-size: 21px;
+  }
+  .home-hero {
+    min-height: 0;
+  }
+  .home-hero h1 {
+    font-size: clamp(36px,9.5vw,50px);
+  }
+  .home-hero .hero-copy>p {
+    font-size: 16px;
+  }
+  .home-hero .hero-grid {
+    padding-block: 44px;
+  }
+}

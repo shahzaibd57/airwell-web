@@ -1,0 +1,24 @@
+Replacement image set supplied by the project owner, December 2026.
+Dimensions below were read from the current files; the previous crop/upscale notes no longer describe these assets.
+Original provenance, licensing and whether images depict real staff/products require owner confirmation.
+
+hero.jpg: 1672x941 - homepage hero and admin sign-in background.
+about.jpg: 1672x941 - company introduction / About page.
+repair.jpg: 1672x941 - AC repair cards and details.
+install.jpg: 1672x941 - AC installation cards and details.
+maintenance.jpg: 1672x941 - AC maintenance cards and details.
+clean.jpg: 1672x941 - AC cleaning cards and details.
+gas.jpg: 1672x941 - refrigerant service cards and details.
+commercial.jpg: 1672x941 - commercial cooling cards and details.
+replacement.jpg: 1672x941 - homepage service-approach section.
+consult.jpg: 1536x1024 - Contact / Booking page.
+cta.jpg: 1672x941 - closing call-to-action background.
+compressor.jpg: 1536x1024 - compressor product cards and details.
+capacitor.jpg: 1536x1024 - capacitor product cards and details.
+motor.jpg: 1536x1024 - fan motor product cards and details.
+pcb.jpg: 1536x1024 - PCB board product cards and details.
+copper.jpg: 1536x1024 - copper pipe product cards and details.
+remote.jpg: 1536x1024 - remote control product cards and details.
+
+Photo.jsx resolves these filenames through static imports for automatic cache-safe image URLs.
+Photographic sections use cover cropping; product imagery uses contain to keep the whole part visible.

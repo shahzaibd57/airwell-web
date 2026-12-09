@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Order Animation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .delivery-anim-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #ced9ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .delivery-anim-wrap svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ----------------------------------------------------
+       SCENE TIMELINE (10s seamless loop)
+       Scene 1 (Products -> Box): 0%  -> 42% (0.0s - 4.2s)
+       Scene 2 (Scooter Ride):    42% -> 100% (4.2s - 10.0s)
+    ---------------------------------------------------- */
+    .scene-box {
+      animation: boxSceneVis 10s infinite ease-in-out;
+    }
+    .scene-scooter {
+      opacity: 0;
+      animation: scooterSceneVis 10s infinite ease-in-out;
+    }
+
+    @keyframes boxSceneVis {
+      0%, 39%   { opacity: 1; }
+      43%, 97%  { opacity: 0; }
+      100%      { opacity: 1; }
+    }
+
+    @keyframes scooterSceneVis {
+      0%, 39%   { opacity: 0; }
+      43%, 97%  { opacity: 1; }
+      100%      { opacity: 0; }
+    }
+
+    /* --- Box Packing Animations --- */
+    .box-group {
+      transform-origin: 400px 315px;
+      animation: boxBounce 10s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes boxBounce {
+      0%, 26%  { transform: translateY(0px) scale(1); }
+      29%      { transform: translateY(4px) scaleY(0.96) scaleX(1.02); }
+      33%, 100%{ transform: translateY(0px) scale(1); }
+    }
+
+    .pack-item-1 {
+      animation: dropItem1 10s infinite cubic-bezier(0.32, 0.94, 0.6, 1);
+    }
+    .pack-item-2 {
+      animation: dropItem2 10s infinite cubic-bezier(0.32, 0.94, 0.6, 1);
+    }
+    .pack-item-3 {
+      animation: dropItem3 10s infinite cubic-bezier(0.32, 0.94, 0.6, 1);
+    }
+    .pack-item-4 {
+      animation: dropItem4 10s infinite cubic-bezier(0.32, 0.94, 0.6, 1);
+    }
+
+    @keyframes dropItem1 {
+      0%, 2%   { transform: translateY(-190px) rotate(-10deg); opacity: 0; }
+      5%       { opacity: 1; }
+      11%, 43% { transform: translateY(45px) rotate(0deg); opacity: 1; }
+      44%, 100%{ opacity: 0; }
+    }
+
+    @keyframes dropItem2 {
+      0%, 7%   { transform: translateY(-190px) rotate(8deg); opacity: 0; }
+      10%      { opacity: 1; }
+      16%, 43% { transform: translateY(45px) rotate(0deg); opacity: 1; }
+      44%, 100%{ opacity: 0; }
+    }
+
+    @keyframes dropItem3 {
+      0%, 12%  { transform: translateY(-190px) rotate(-6deg); opacity: 0; }
+      15%      { opacity: 1; }
+      21%, 43% { transform: translateY(45px) rotate(0deg); opacity: 1; }
+      44%, 100%{ opacity: 0; }
+    }
+
+    @keyframes dropItem4 {
+      0%, 17%  { transform: translateY(-190px) rotate(10deg); opacity: 0; }
+      20%      { opacity: 1; }
+      26%, 43% { transform: translateY(45px) rotate(0deg); opacity: 1; }
+      44%, 100%{ opacity: 0; }
+    }
+
+    .flap-left {
+      transform-origin: 274px 232px;
+      animation: flapL 10s infinite ease-in-out;
+    }
+    .flap-right {
+      transform-origin: 526px 232px;
+      animation: flapR 10s infinite ease-in-out;
+    }
+
+    @keyframes flapL {
+      0%, 26%  { transform: rotate(-115deg); }
+      32%, 44% { transform: rotate(0deg); }
+      100%     { transform: rotate(-115deg); }
+    }
+    @keyframes flapR {
+      0%, 26%  { transform: rotate(115deg); }
+      32%, 44% { transform: rotate(0deg); }
+      100%     { transform: rotate(115deg); }
+    }
+
+    .box-tape {
+      transform-origin: 450px 232px;
+      animation: tapeSeal 10s infinite ease-out;
+    }
+
+    @keyframes tapeSeal {
+      0%, 31%  { transform: scaleY(0); opacity: 0; }
+      35%, 44% { transform: scaleY(1); opacity: 1; }
+      100%     { transform: scaleY(0); opacity: 0; }
+    }
+
+    /* --- Scooter Delivery Animations --- */
+    .city-far {
+      animation: scrollCityFar 9s infinite linear;
+    }
+    .city-near {
+      animation: scrollCityNear 5s infinite linear;
+    }
+    @keyframes scrollCityFar {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-800px); }
+    }
+    @keyframes scrollCityNear {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-800px); }
+    }
+
+    .speed-lines {
+      animation: scrollSpeed 1.1s infinite linear;
+    }
+    @keyframes scrollSpeed {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-800px); }
+    }
+
+    .scooter-rig {
+      animation: scooterBounce 0.42s infinite ease-in-out alternate;
+    }
+    @keyframes scooterBounce {
+      0%   { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-4px) rotate(-0.6deg); }
+    }
+
+    .wheel-front {
+      transform-origin: 500px 350px;
+      animation: spinWheel 0.45s infinite linear;
+    }
+    .wheel-rear {
+      transform-origin: 292px 350px;
+      animation: spinWheel 0.45s infinite linear;
+    }
+    @keyframes spinWheel {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .exhaust-1 {
+      transform-origin: 215px 332px;
+      animation: puff1 0.8s infinite ease-out;
+    }
+    .exhaust-2 {
+      transform-origin: 195px 326px;
+      animation: puff2 0.8s 0.35s infinite ease-out;
+    }
+    @keyframes puff1 {
+      0%   { transform: translate(0, 0) scale(0.5); opacity: 0.75; }
+      100% { transform: translate(-55px, -16px) scale(1.4); opacity: 0; }
+    }
+    @keyframes puff2 {
+      0%   { transform: translate(0, 0) scale(0.4); opacity: 0.65; }
+      100% { transform: translate(-65px, -22px) scale(1.6); opacity: 0; }
+    }
+
+    .fg-bushes {
+      animation: bushZip 2.2s infinite linear;
+    }
+    @keyframes bushZip {
+      0%   { transform: translateX(350px); }
+      100% { transform: translateX(-1150px); }
+    }
+    /* Fit the complete packing and delivery sequence into the two-second feedback. */
+    .scene-box, .scene-scooter, .box-group,
+    .pack-item-1, .pack-item-2, .pack-item-3, .pack-item-4,
+    .flap-left, .flap-right, .box-tape {
+      animation-duration: 2s;
+      animation-iteration-count: 1;
+    }
+    .delivery-anim-wrap {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    @media (max-aspect-ratio: 4/5) {
+      .delivery-anim-wrap svg {
+        position: absolute;
+        top: 50%;
+        height: auto;
+        transform: translateY(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="delivery-anim-wrap" role="img" aria-label="Products packing into box and scooter delivery animation">
+    <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="boxDropClip">
+          <rect x="250" y="0" width="300" height="232" />
+        </clipPath>
+      </defs>
+
+      <!-- ====================================================
+           SCENE 1: PRODUCTS PACKED INTO BOX
+      ==================================================== -->
+      <g class="scene-box">
+        <rect width="800" height="450" fill="#CED9FF" />
+
+        <!-- Subtle Arch Backdrop -->
+        <path d="M120 390 A 280 280 0 0 1 680 390 Z" fill="#E3EAFF" />
+
+        <!-- Subtle Brick Details -->
+        <g fill="#C6D3FA" opacity="0.75">
+          <rect x="260" y="138" width="22" height="7" rx="2" />
+          <rect x="286" y="138" width="22" height="7" rx="2" />
+          <rect x="272" y="148" width="22" height="7" rx="2" />
+          <rect x="495" y="170" width="22" height="7" rx="2" />
+          <rect x="521" y="170" width="22" height="7" rx="2" />
+          <rect x="508" y="180" width="22" height="7" rx="2" />
+        </g>
+
+        <!-- Cardboard Box + Dropping Products -->
+        <g class="box-group">
+          <!-- Shadow on Table -->
+          <ellipse cx="400" cy="388" rx="135" ry="6" fill="#B2C2F5" opacity="0.65" />
+
+          <!-- Open Box Interior -->
+          <polygon points="274,232 526,232 512,216 288,216" fill="#B57D3A" />
+
+          <!-- Products Dropping Into Box (clipped above box front edge) -->
+          <g clip-path="url(#boxDropClip)">
+            <!-- Product 1: Steak / Meat Pack -->
+            <g transform="translate(302, 176)">
+              <g class="pack-item-1">
+                <rect width="54" height="44" rx="8" fill="#D94E4E" />
+                <rect x="8" y="10" width="38" height="5" rx="2.5" fill="#FCA5A5" />
+                <rect x="8" y="21" width="28" height="5" rx="2.5" fill="#FCA5A5" />
+              </g>
+            </g>
+
+            <!-- Product 2: Milk Carton -->
+            <g transform="translate(362, 160)">
+              <g class="pack-item-2">
+                <rect x="0" y="16" width="40" height="52" rx="4" fill="#38BDF8" />
+                <polygon points="0,16 20,0 40,16" fill="#0284C7" />
+                <rect x="8" y="30" width="24" height="14" rx="2" fill="#E0F2FE" />
+              </g>
+            </g>
+
+            <!-- Product 3: Bottle -->
+            <g transform="translate(414, 154)">
+              <g class="pack-item-3">
+                <rect x="10" y="0" width="16" height="16" rx="3" fill="#D97706" />
+                <rect x="4" y="14" width="28" height="54" rx="7" fill="#B45309" />
+                <rect x="8" y="30" width="20" height="16" rx="2" fill="#FEF3C7" />
+              </g>
+            </g>
+
+            <!-- Product 4: Fresh Greens -->
+            <g transform="translate(454, 172)">
+              <g class="pack-item-4">
+                <circle cx="24" cy="24" r="22" fill="#22C55E" />
+                <circle cx="14" cy="18" r="13" fill="#16A34A" />
+                <circle cx="34" cy="20" r="11" fill="#4ADE80" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Front Face -->
+          <rect x="274" y="232" width="176" height="156" fill="#E8B574" />
+          <!-- Right Side Face -->
+          <rect x="450" y="232" width="76" height="156" fill="#D49B54" />
+          <!-- Center Seam -->
+          <rect x="448" y="232" width="4" height="156" fill="#BE8642" />
+
+          <!-- Top Flaps -->
+          <polygon class="flap-left" points="274,232 450,232 436,214 288,214" fill="#F2C98A" />
+          <polygon class="flap-right" points="450,232 526,232 512,214 462,214" fill="#DFAA64" />
+
+          <!-- Tape Seal Strip -->
+          <rect class="box-tape" x="442" y="226" width="16" height="44" rx="2" fill="#F8E2B8" opacity="0.9" />
+
+          <!-- Shipping Label -->
+          <rect x="292" y="308" width="96" height="58" rx="3" fill="#FFFFFF" />
+          <rect x="300" y="316" width="38" height="4" rx="1.5" fill="#94A3B8" />
+          <rect x="300" y="324" width="28" height="3" rx="1.5" fill="#CBD5E1" />
+          <rect x="348" y="316" width="30" height="3" rx="1.5" fill="#CBD5E1" />
+          <rect x="348" y="323" width="24" height="3" rx="1.5" fill="#CBD5E1" />
+          <!-- Barcode -->
+          <g fill="#2B2E4A">
+            <rect x="300" y="336" width="3" height="22" />
+            <rect x="305" y="336" width="2" height="22" />
+            <rect x="310" y="336" width="5" height="22" />
+            <rect x="318" y="336" width="2" height="22" />
+            <rect x="323" y="336" width="4" height="22" />
+            <rect x="330" y="336" width="2" height="22" />
+            <rect x="335" y="336" width="6" height="22" />
+            <rect x="344" y="336" width="2" height="22" />
+            <rect x="349" y="336" width="4" height="22" />
+            <rect x="356" y="336" width="3" height="22" />
+            <rect x="362" y="336" width="2" height="22" />
+            <rect x="367" y="336" width="5" height="22" />
+            <rect x="375" y="336" width="3" height="22" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ====================================================
+           SCENE 2: SCOOTER DELIVERY
+      ==================================================== -->
+      <g class="scene-scooter">
+        <rect width="800" height="450" fill="#F2F6FC" />
+
+        <!-- Far City Skyline (loops seamlessly across 1600px) -->
+        <g class="city-far" fill="#E3ECF8">
+          <g id="farSkyline">
+            <rect x="20" y="170" width="75" height="205" />
+            <rect x="110" y="130" width="95" height="245" />
+            <rect x="225" y="190" width="70" height="185" />
+            <rect x="315" y="110" width="110" height="265" />
+            <rect x="445" y="160" width="85" height="215" />
+            <rect x="550" y="135" width="90" height="240" />
+            <rect x="665" y="175" width="110" height="200" />
+          </g>
+          <use href="#farSkyline" x="800" />
+        </g>
+
+        <!-- Near City Buildings -->
+        <g class="city-near">
+          <g id="nearBuildings">
+            <rect x="40" y="210" width="120" height="165" fill="#B8CBE8" />
+            <rect x="56" y="226" width="24" height="28" fill="#D9E5F7" />
+            <rect x="92" y="226" width="24" height="28" fill="#D9E5F7" />
+            <rect x="56" y="268" width="24" height="28" fill="#D9E5F7" />
+            <rect x="92" y="268" width="24" height="28" fill="#D9E5F7" />
+
+            <rect x="210" y="180" width="130" height="195" fill="#A4BCE0" />
+            <rect x="228" y="200" width="26" height="32" fill="#CFE0F5" />
+            <rect x="266" y="200" width="26" height="32" fill="#CFE0F5" />
+            <rect x="228" y="246" width="26" height="32" fill="#CFE0F5" />
+            <rect x="266" y="246" width="26" height="32" fill="#CFE0F5" />
+
+            <rect x="410" y="225" width="145" height="150" fill="#B8CBE8" />
+            <rect x="430" y="245" width="28" height="26" fill="#D9E5F7" />
+            <rect x="472" y="245" width="28" height="26" fill="#D9E5F7" />
+            <rect x="512" y="245" width="28" height="26" fill="#D9E5F7" />
+
+            <rect x="615" y="195" width="135" height="180" fill="#A4BCE0" />
+            <rect x="635" y="215" width="26" height="30" fill="#CFE0F5" />
+            <rect x="676" y="215" width="26" height="30" fill="#CFE0F5" />
+            <rect x="635" y="260" width="26" height="30" fill="#CFE0F5" />
+            <rect x="676" y="260" width="26" height="30" fill="#CFE0F5" />
+          </g>
+          <use href="#nearBuildings" x="800" />
+        </g>
+
+        <!-- Road Surface -->
+        <rect x="0" y="375" width="800" height="75" fill="#E6EEF9" />
+        <line x1="0" y1="375" x2="800" y2="375" stroke="#CBD9EE" stroke-width="3" />
+
+        <!-- Speed Lines -->
+        <g class="speed-lines" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+          <g id="speedGroup">
+            <line x1="80" y1="125" x2="180" y2="125" />
+            <line x1="480" y1="150" x2="620" y2="150" />
+            <line x1="140" y1="275" x2="220" y2="275" />
+            <line x1="580" y1="260" x2="710" y2="260" />
+          </g>
+          <use href="#speedGroup" x="800" />
+        </g>
+
+        <!-- Exhaust Puffs -->
+        <g fill="#CBD5E1">
+          <circle class="exhaust-1" cx="215" cy="332" r="10" />
+          <circle class="exhaust-2" cx="195" cy="326" r="12" />
+        </g>
+
+        <!-- Scooter + Rider Rig -->
+        <g transform="translate(400 275) scale(1.15) translate(-400 -275)">
+        <g class="scooter-rig">
+          <!-- Shadow on road -->
+          <ellipse cx="395" cy="384" rx="145" ry="7" fill="#C4D3EA" />
+
+          <!-- Rear & Front Wheels -->
+          <g class="wheel-rear">
+            <circle cx="292" cy="350" r="32" fill="#2B2E4A" />
+            <circle cx="292" cy="350" r="17" fill="#E2E8F0" />
+            <circle cx="292" cy="350" r="6" fill="#2B2E4A" />
+            <line x1="292" y1="333" x2="292" y2="367" stroke="#94A3B8" stroke-width="2" />
+            <line x1="275" y1="350" x2="309" y2="350" stroke="#94A3B8" stroke-width="2" />
+          </g>
+
+          <g class="wheel-front">
+            <circle cx="500" cy="350" r="32" fill="#2B2E4A" />
+            <circle cx="500" cy="350" r="17" fill="#E2E8F0" />
+            <circle cx="500" cy="350" r="6" fill="#2B2E4A" />
+            <line x1="500" y1="333" x2="500" y2="367" stroke="#94A3B8" stroke-width="2" />
+            <line x1="483" y1="350" x2="517" y2="350" stroke="#94A3B8" stroke-width="2" />
+          </g>
+
+          <!-- Exhaust Pipe -->
+          <rect x="226" y="328" width="54" height="12" rx="6" fill="#64748B" />
+
+          <!-- Delivery Box on Back -->
+          <rect x="218" y="182" width="102" height="86" rx="8" fill="#F4435E" />
+          <rect x="218" y="182" width="22" height="86" rx="6" fill="#D62E49" />
+          <!-- White Bread / Grocery Icon on Box -->
+          <g fill="#FFFFFF" transform="translate(254, 204)">
+            <path d="M8 14 C2 14 2 4 10 4 L28 4 C36 4 36 14 30 14 L30 28 L8 28 Z" />
+            <rect x="6" y="34" width="28" height="4" rx="2" />
+          </g>
+          <!-- Rack -->
+          <rect x="242" y="268" width="64" height="8" rx="3" fill="#FFFFFF" />
+
+          <!-- Scooter Body -->
+          <path d="M254 330 C254 294 282 276 322 276 L378 276 L396 326 L448 326 L466 226 L486 226 L496 326 C512 326 524 338 524 352 L462 352 C454 328 432 324 410 342 L334 342 C322 320 288 318 268 340 Z" fill="#F4435E" />
+          <!-- Seat -->
+          <path d="M316 254 C316 244 368 244 388 258 L380 276 L312 276 Z" fill="#2B2E4A" />
+          <!-- Headlight & Handlebar -->
+          <rect x="462" y="206" width="26" height="18" rx="6" fill="#F4435E" />
+          <circle cx="488" cy="215" r="7" fill="#FEF08A" />
+          <rect x="446" y="204" width="22" height="7" rx="3.5" fill="#2B2E4A" />
+
+          <!-- Rider -->
+          <!-- Leg & Sneaker -->
+          <path d="M362 246 L422 254 C432 256 436 264 434 276 L424 328 L400 328 L404 278 L360 272 Z" fill="#2B2E4A" />
+          <path d="M398 326 L438 326 C442 326 444 334 438 338 L398 338 Z" fill="#F4435E" />
+          <rect x="398" y="334" width="42" height="5" rx="2" fill="#FACC15" />
+
+          <!-- Torso (Yellow Shirt) -->
+          <path d="M352 178 C352 162 384 160 392 180 L396 248 L352 248 Z" fill="#F7C948" />
+          <!-- Arm Reaching to Handlebar -->
+          <path d="M372 184 L416 218 L452 214 L452 226 L410 232 L362 198 Z" fill="#F7B7A3" />
+          <path d="M362 178 L392 196 L382 212 L354 196 Z" fill="#F7C948" />
+
+          <!-- Head & Helmet -->
+          <circle cx="382" cy="144" r="18" fill="#F7B7A3" />
+          <path d="M360 144 C360 124 388 118 402 134 L402 146 L378 146 L374 162 C364 160 360 152 360 144 Z" fill="#F4435E" />
+          <rect x="392" y="134" width="12" height="10" rx="2" fill="#2B2E4A" />
+        </g>
+
+        </g>
+        <!-- Foreground Bushes Zipping Past -->
+        <g class="fg-bushes">
+          <g transform="translate(520, 345)">
+            <ellipse cx="45" cy="95" rx="26" ry="75" fill="#17C964" transform="rotate(-18 45 95)" />
+            <ellipse cx="82" cy="85" rx="28" ry="88" fill="#0FA958" transform="rotate(-4 82 85)" />
+            <ellipse cx="122" cy="92" rx="26" ry="80" fill="#22E577" transform="rotate(14 122 92)" />
+            <ellipse cx="155" cy="105" rx="24" ry="65" fill="#17C964" transform="rotate(28 155 105)" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
