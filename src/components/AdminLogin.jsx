@@ -22,10 +22,11 @@ catch (e) {
       setBusy(false);
     }
   }
-  return <form className="login-card form-stack" onSubmit={submit}>
+  return <form className="login-card form-stack" method="post" action="/api/auth/login" onSubmit={submit}>
     <LockKeyhole size={35}/>
     <h2>Welcome back</h2>
     <p>Sign in using the administrator account created by the seed script.</p>
+    <noscript><p className="error">JavaScript is required to sign in. Please enable it and reload this page.</p></noscript>
     <label>Email address<input name="email" type="email" required autoComplete="username"/></label>
     <label>Password<input name="password" type="password" required autoComplete="current-password"/></label>
     {preview && <p className="hint">Database not configured. Complete the README setup first.</p>}
